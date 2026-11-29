@@ -2,19 +2,22 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { SITE } from "@/components/archive-views";
 import "./globals.css";
+import { socialCard } from "../lib/social-card";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 const title = "Archive Ribbon — History study notes";
 const description = "A museum-label timeline of four synthetic study entries, each with one question to carry forward.";
 
+const SOCIAL_CARD = socialCard(SITE);
+
 export const metadata: Metadata = {
   title: { default: title, template: "%s — Archive Ribbon" },
   description,
   metadataBase: new URL(SITE),
   alternates: { canonical: "/" },
-  openGraph: { type: "website", url: SITE, title, description, siteName: "Archive Ribbon" },
-  twitter: { card: "summary", title, description },
+  openGraph: { type: "website", url: SITE, title, description, siteName: "Archive Ribbon", ...SOCIAL_CARD.openGraph },
+  twitter: SOCIAL_CARD.twitter,
   robots: { index: true, follow: true },
 };
 

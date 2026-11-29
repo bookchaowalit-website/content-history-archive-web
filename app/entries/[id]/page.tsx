@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EraView, SITE } from "@/components/archive-views";
 import { eras } from "@/lib/archive";
+import { socialCard } from "../../../lib/social-card";
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -23,8 +24,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title: era.title,
     description: era.note,
     alternates: { canonical: `/entries/${era.id}` },
-    openGraph: { type: "article", url: `${SITE}/entries/${era.id}`, title: era.title, description: era.note, siteName: "Archive Ribbon" },
-    twitter: { card: "summary", title: era.title, description: era.note },
+    openGraph: { type: "article", url: `${SITE}/entries/${era.id}`, title: era.title, description: era.note, siteName: "Archive Ribbon", ...socialCard(SITE).openGraph },
+    twitter: { ...socialCard(SITE).twitter, title: era.title, description: era.note },
   };
 }
 
